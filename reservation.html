@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستشفى الهلال الأحمر الجديد</title>
+    <link rel="icon" href="logo-removebg-preview.png">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="webfonts">
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .booking-card {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .booking-card h2 {
+            color: #0056b3;
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            background-color: #f8fafc;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #0056b3;
+            background-color: white;
+        }
+
+        .btn-submit{
+            width: 100%;
+            padding: 16px;
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(255, 0, 127, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover{
+            background-color: #0000e6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 127, 0.3);
+        }
+
+        /* كود الميديا كويري المتوافق تماماً مع الموبايل */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .booking-card {
+                padding: 25px 20px;
+                border-radius: 12px;
+            }
+
+            .booking-card h2 {
+                font-size: 22px;
+                margin-bottom: 25px;
+            }
+
+            .form-group input, .form-group select {
+                padding: 12px 15px;
+                font-size: 15px;
+            }
+
+            .btn-submit {
+                padding: 14px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img src="logo-removebg-preview.png" alt="Logo"></a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="whous.html">من نحن</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contracts.html">التعاقدات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contactus.html">تواصل معنا</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reservation.html">حجز عيادات</a></li>
+                </ul>
+            </div>
+            
+            <div class="d-none d-lg-block">
+                <a href="contactus.html" class="btn btn-gold">اتصل الآن</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- كارد فورم الحجز المنسق -->
+    <div class="container mt-4">
+        <div class="booking-card">
+            <h2>طلب حجز موعد عيادة جديد</h2>
+            <form action="/api/book-appointment" method="POST" onsubmit="return false;">
+                
+                <div class="form-group">
+                    <label for="patient_name">اسم المريض بالكامل:</label>
+                    <input type="text" name="patient_name" id="patient_name" required placeholder="مثال: أحمد محمد علي">
+                </div>
+
+                <div class="form-group">
+                    <label for="patient_phone">رقم الموبايل:</label>
+                    <input type="tel" name="patient_phone" id="patient_phone" required placeholder="01xxxxxxxxx">
+                </div>
+
+                <div class="form-group">
+                    <label for="clinic_select">التخصص أو العيادة:</label>
+                    <select name="clinic_name" id="clinic_select" required onchange="updateDoctors()">
+                        <option value="">-- اختر العيادة --</option>
+                        <option value="القلب">عيادة القلب والأوعية الدموية</option>
+                        <option value="الأطفال">عيادة الأطفال وحديثي الولادة</option>
+                        <option value="العظام">عيادة طب وجراحة العظام</option>
+                        <option value="الرمد">عيادةالرمد</option>
+                         <option value="الباطنة">عيادة الباطنة</option>
+                         <option value="الانف و الاذن">عيادة الانف و الاذن</option>
+                         <option value="النساء و التوليد">عيادة النساء و التوليد </option>
+                         <option value="اوعية">عيادة جراحة اوعية دموية </option>
+                         <option value="الجراحة">عيادة الجراحة العامة</option>
+                         <option value="التجميل">عيادة جراحة التجميل</option>
+                         <option value="المسالك">عيادة المسالك البولية</option>
+                         <option value="الاسنان">عيادة الاسنان</option>
+                         <option value="الصدر">عيادة الامراض الصدرية</option>
+                         <option value="مخ و اعصاب">عيادة طب و جراحة المخ و الاعصاب </option>
+                         <option value="نفسية و عصبية">عيادة النفسية و عصبية</option>
+                         <option value="امراض الدم">عيادة امراض الدم</option>
+                         <option value="المناعة">عيادة امراض المناعة</option>
+                         <option value="الكبد">عيادة الكبد و الجهاز الهضمي و المناظير</option>
+                         <option value="الكلي">عيادة الكلي</option>
+                         <option value="تغذية">عيادة التغذية العلاجية</option>
+                         <option value="الاورام">عيادة الاورام</option>
+                         <option value="السمعيات">عيادة السمعيات</option>
+                         <option value="الجلدية">عيادة الجلدية</option>
+                         <option value="الالم">عيادة الالم</option>
+                        
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctor_select">الطبيب المعالج:</label>
+                    <select name="doctor_name" id="doctor_select" required onchange="showDoctorTime()">
+                        <option value="">-- اختر العيادة أولاً --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment_date">تاريخ الزيارة:</label>
+                    <input type="date" name="appointment_date" id="appointment_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment_time">الموعد المتاح للطبيب:</label>
+                    <input type="text" id="appointment_time" name="appointment_time" readonly placeholder="سيظهر الموعد تلقائياً بعد اختيار الدكتور">
+                </div>
+
+                <button type="button" class="btn-submit" onclick="sendToWhatsApp()">تأكيد وإرسال طلب الحجز</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const doctorsData = {
+            'الانف و الاذن': [
+                { name: 'د. احمد عيسوي', time: 'السبت و الثلاثاء 9:30 م ' },
+                { name: 'د. احمد رحيم', time: 'الاحد و الاثنين و الثلاثاء و الاربعاء و الخميس  4:30 م ' }
+            ],
+            'النساء و التوليد': [
+               { name: 'أ.د علاء الحلبي ', time: 'السبت  1 ظ ' },
+               { name: 'د. حسين فهمي ', time: 'الاحد و الاثنين و الثلاثاء و الاربعاء و الخميس  7 م ' },
+               { name: ' د.ايمان حنوت', time: 'الحد  2 م -  و الاثنين و الاربعاء 1:30 م ' },
+               { name: ' د.سلوي الشامي ', time: 'الحد  3 م - و الاثنين و الاربعاء 1:30 م ' },
+               { name: 'د. احمد توفيق', time: 'الثلاثاء و الخميس  1:30 م ' }
+            ],
+            'اوعية': [
+               { name: 'د. كمال جورج', time: 'السبت و الاحد و الاثنين و الثلاثاء و الاربعاء و الخميس  5 م' },
+            ],
+            'الجراحة': [
+                { name: 'د. كمال جورج', time: 'السبت و الاحد و الاثنين و الثلاثاء و الاربعاء و الخميس  5 م' },
+                { name: 'أ.د حسام صبري ', time: 'السبت  1:30 ظ ' },
+                { name: 'د. كريم شادي', time: 'الاحد و الاربعاء 3 م' },
+                { name: 'د. يحيي فايد', time: 'الاحد و الخميس 5 م' },
+                { name: 'أ.د احمد صبري الجمال ', time: 'الاثنين  3 م ' },
+                 { name: 'د. مصطفي الكلاف ', time: 'الاثنين و الاربعاء 7 م - الخميس 2 م' }
+            ],
+             'التجميل': [
+               { name: 'د. طارق حسن', time:  'الاربعاء 2 م ' },
+            ],
+           'المسالك': [
+               { name: 'د. عبد العزيز نصير', time:  'السبت  2 م ' },
+               { name: 'د. احمد جمال الدين', time:  'الاحد 1:30 م - الثلاثاء 9 م  ' },
+               { name: 'د. اسلام ابو بكر ', time:  'الاثنين و الاربعاء  4 م ' },
+               { name: 'د. محمد علي ', time:  'الخميس  2 م ' }
+            ],
+               'الأطفال': [
+               { name: 'د. تهاني عبد الحميد', time:  'السبت  12 م ' },
+               { name: 'د. شيماء تمراز', time:  'السبت و الاثنين و الاربعاء 5 م' },
+                { name: 'أ.د هبة بدوي ', time: ' الاحد و الثلاثاء 2 م ' },
+               { name: 'د. زينب صبري ', time:  'الخميس  12:30 م ' }
+            ],
+       'الصدر': [
+               { name: 'د. وسام عبد الحميد', time:  'الاثنين و الثلاثاء  6 م ' },
+            ],
+     'الاسنان': [
+                { name: 'د. عادل صادق', time: 'السبت و الاثنين و الاربعاء 11:30 ص' },
+                { name: 'أ.د نجيب السنطاوي  ', time: 'السبت و الخميس  7:30 م ' },
+                { name: 'د. هند عرفه', time: 'الاحد و الثلاثاء و الخميس  12:30 م' },
+                { name: 'د. اسماء محمد ', time: 'الاحد 5 م - الاثنين 6 م - الاربعاء 7:30 م' },
+                { name: ' د. سلمي خطاب ', time: 'الاثنين  4 م ' },
+                { name: 'د. ايناس سليمان', time: '  الثلاثاء 5 م' }
+            ],
+      'مخ و اعصاب': [
+               { name: 'د. احمد كليله ', time:  'الاثنين 1 م - الخميس 3 م ' },
+               { name: 'د. محمد جمال', time:  'السبت و الاربعاء 4 م' },
+               { name: 'د. احمد عادل', time: ' الاحد 3 م - الثلاثاء 6 م ' },
+               { name: 'د. صلاح مريقة ', time:  'الاحد و الاربعاء 6 م ' },
+               { name: 'أ.د محمد شعيب  ', time: ' الثلاثاء 1:30 م ' },
+               { name: 'د. ياسر محجوب  ', time:  '  الخميس  6 م ' },
+            ],
+               'نفسية و عصبية': [
+               {name: 'د. محمد راغب', time:  'الاثنين 4 م ' },
+               { name: 'د. مروة خلاف', time:  'الثلاثاء 1 م ' },
+            ],
+                 'الباطنة': [
+               { name: 'د. هبة فاروق', time: 'السبت  4:30 م - الاثنين 8:30 م - الاربعاء 4 م - الخميس 8:30 م ' },
+               { name: 'د. اسماء فرحات', time:  'الاحد 4:30 م - الاثنين 1:30 م - الاربعاء 5:30 م' },
+               { name: 'د. دعاء السيد  ', time:  'الاثنين و الخميس 1 م ' }
+            ],
+    'الرمد': [
+               { name: 'د. علا هيكل', time:  'الاحد و الاثنين و الثلاثاء و الخميس   2:30 م ' },
+               { name: 'د. عبد الله قشطه ', time:  ' الاربعاء 2 م' },
+               { name: 'أ.د روفيدا ', time: 'السبت و الاحد  و الاثنين و الثلاثاء و الاربعاء 8 م - الخميس 7 م ' },
+            ],
+               'العظام': [
+               { name: 'د. محمد سعد ', time: 'الاثنين  4 م - الاربعاء 6 م  ' },
+               { name: 'د. محمود ابو غابة ', time: ' السبت 8:30 م - الاثنين 7 م ' },
+               { name: ' د. خالد سويلم ', time: 'الاحد و الاربعاء 12 م ' },
+               { name: ' د. امين رمزي ', time: 'الاحد 4:30 م ' },
+               { name: 'د. تامر مقشط', time: 'الاثنين 7 م ' },
+               { name: 'د. ايهاب عبد ربه ', time: ' الثلاثاء 6:30 م ' },
+               { name: 'د. ايمن الشيخ ', time: 'الثلاثاء 11:30 ص ' },
+               { name: 'د. احمد مصطفي', time: 'الخميس 5 م ' },
+            ],
+            'امراض الدم': [
+               { name: ' أ.د احمد عبد الحافظ', time:  ' الثلاثاء  2 م ' },
+            ],
+       'المناعة': [
+               { name: 'أ.د ايناس زهران', time: 'الاحد و الثلاثاء 3 م ' },
+               { name: 'د. مي اشرف  ', time:  'الاثنين و الاربعاء 2 م ' }
+            ],
+              'الكبد': [
+               { name: 'د. حمدي السبكي ', time: 'الاحد و الثلاثاء و الاربعاء و الخميس  2 م ' },
+               { name: 'د. احمد كمال خميس   ', time:  'الثلاثاء 1:30 م ' }
+            ],
+                'الكلي': [
+               { name: 'د. نهي عبد الحميد ', time: 'السبت 4 م ' },
+               { name: 'د. احمد كمال    ', time:  'الاثنين و الخميس  12 م ' }
+            ],
+                 'تغذية': [
+               { name: 'د. مصطفي البنا  ', time: 'السبت و الاثنين 3:30 م ' },
+               { name: 'د. باسم سمير', time:  'الثلاثاء و الخميس  1 م ' }
+            ],
+     'الاورام': [
+               { name: 'د. عادل حسن ', time: 'السبت 6:30 م - الخميس 5 م ' },
+               { name: 'د. نهلة عاطف', time:  'الاحد و الاربعاء 12 م ' }
+            ],
+            'السمعيات': [
+               { name: 'أ.د محمد عبد الفتاح', time: 'الاحد و الاربعاء 7 م ' },
+            ],
+             'الالم': [
+               { name: 'د. محمد غريب', time: ' الاربعاء 3 م ' },
+            ],
+                'الجلدية': [
+               { name: 'د. ايمن المليجي', time:  ' السبت و الخميس 7 م' },
+               { name: 'د. عفاف عشوب ', time:  ' الاحد و الثلاثاء 2 م' },
+                { name: 'د. اسماء سالم ', time:  ' الاثنين و الاربعاء 2 م' },
+               { name: 'د. عبد الله خلف ', time: ' الاحد 4:30 م ' },
+            ],
+                   'القلب': [
+               { name: 'د. هاني مطاوع', time:  ' السبت  12 م' },
+               { name: 'د. مهاب محمد ', time:  ' الاحد و الخميس 7 م' },
+                { name: 'د. محمود مرسي', time:  ' الاثنين 2 م و الاربعاء 4 م' },
+            ],
+
+
+        };
+
+        function updateDoctors() {
+            const clinicSelect = document.getElementById('clinic_select');
+            const doctorSelect = document.getElementById('doctor_select');
+            const timeInput = document.getElementById('appointment_time');
+
+            const selectedClinic = clinicSelect.value;
+
+            doctorSelect.innerHTML = '<option value="">-- اختر الدكتور --</option>';
+            timeInput.value = '';
+
+            if (selectedClinic && doctorsData[selectedClinic]) {
+                doctorsData[selectedClinic].forEach(doctor => {
+                    const option = document.createElement('option');
+                    option.value = doctor.name;
+                    option.textContent = doctor.name;
+                    doctorSelect.appendChild(option);
+                });
+            }
+        }
+
+        function showDoctorTime() {
+            const clinicSelect = document.getElementById('clinic_select');
+            const doctorSelect = document.getElementById('doctor_select');
+            const timeInput = document.getElementById('appointment_time');
+
+            const selectedClinic = clinicSelect.value;
+            const selectedDoctor = doctorSelect.value;
+
+            if (!selectedDoctor) {
+                timeInput.value = '';
+                return;
+            }
+
+            const clinicDoctors = doctorsData[selectedClinic];
+            const doctorInfo = clinicDoctors.find(doc => doc.name === selectedDoctor);
+
+            if (doctorInfo) {
+                timeInput.value = doctorInfo.time;
+            }
+        }
+
+        function sendToWhatsApp() {
+            const receptionPhone = "201020888854";
+
+            const name = document.getElementById('patient_name').value.trim();
+            const phone = document.getElementById('patient_phone').value.trim();
+            const clinicSelect = document.getElementById('clinic_select');
+            const clinic = clinicSelect.options[clinicSelect.selectedIndex].text;
+            const doctor = document.getElementById('doctor_select').value;
+            const date = document.getElementById('appointment_date').value;
+            const time = document.getElementById('appointment_time').value;
+
+            if (!name || !phone || !doctor || !date) {
+                alert("برجاء ملء جميع البيانات أولاً قبل إرسال الطلب!");
+                return;
+            }
+
+            // صياغة نص الرسالة بشكل منسق مع ترميز النصوص والرموز التعبيرية
+            const message = `*السلام عليكم ورحمة الله وبركاته*%0A` +
+                            `*طلب حجز موعد عيادة جديد*%0A%0A` +
+                            `*👤 اسم المريض:* ${name}%0A` +
+                            `*📱 رقم الموبايل:* ${phone}%0A` +
+                            `*🏥 العيادة:* ${clinic}%0A` +
+                            `*👨‍⚕️ الطبيب المعالج:* ${doctor}%0A` +
+                            `*📅 تاريخ الحجز:* ${date}%0A` +
+                            `*⏰ الموعد المتاح للطبيب:* ${time}`;
+
+            const whatsappURL = `https://wa.me/${receptionPhone}?text=${message}`;
+
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <footer class="main-footer">
+    <div class="container">
+        <div class="row g-4 text-end">
+            
+            <div class="col-md-4">
+                <h5 class="footer-title">من نحن</h5>
+                <p class="footer-desc">مستشفى الهلال الأحمر الجديدة اركان صرح طبي متكامل يهدف إلى تقديم رعاية صحية عالية الجودة وفق أعلى المعايير الطبية. نضم نخبة من كبار الأطباء والاستشاريين، ونلتزم بتوفير بيئة علاجية آمنة ومتطورة لخدمة وسلامة مرضانا على مدار الساعة.</p>
+            </div>
+
+            <div class="col-md-4">
+                <h5 class="footer-title">تواصل معنا</h5>
+                <div class="contact-info">
+                 <div class="contact-item" style="cursor: pointer;">
+    <div class="icon-circle">
+        <a href="https://maps.app.goo.gl/xWaVRxxELyWymWub6" target="_blank" class="text-decoration-none">
+            <i class="fa-solid fa-location-dot text-danger"></i>
+        </a>
+    </div>
+    <div>
+        <a href="https://maps.app.goo.gl/xWaVRxxELyWymWub6" target="_blank" class="text-decoration-none text-white">
+            <h6>العنوان</h6>
+            <p>أمام المدرسة الاعدادية الثانوية الرياضية - الحي القبلي - شبين الكوم - المنوفية</p>
+        </a>
+    </div>
+</div>
+                    <div class="contact-item">
+                        <div class="icon-circle"><i class="fa-solid fa-envelope text-danger"></i></div>
+                        <div>
+                            <h6>الايميل</h6>
+                            <p>redhelal@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon-circle"><i class="fa-solid fa-phone text-danger"></i></div>
+<div>  
+  <h6>أرقامنا</h6>
+     <p dir="ltr">01020888854
+
+      <br>         01010579040</p>
+                        </div>
+                    </div>
+<div class="contact-item">
+    <div class="icon-circle ">
+        <i class="fab fa-facebook-f text-danger "></i>
+    </div>
+    <div>
+        <p><a href="https://www.facebook.com/share/17ytXg7vK6/?mibextid=wwXIfr" class= "text-decoration-none text-white"  target="_blank ">صفحة الفيسبوك</a></p>
+    </div>
+</div>
+
+                </div>
+            </div>
+
+            <div class="col-md-4 text-center">
+                <h5 class="footer-title title-center">مستشفي الهلال الاحمر الجديدة اركان </h5>
+                <div class="footer-logo">
+                    <img src="logo-removebg-preview.png" alt="hospital " class="img-fluid">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

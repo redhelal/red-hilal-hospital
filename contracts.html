@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستشفي الهلال الاحمر الجديدة اركان </title>
+    <link rel="icon" href="logo.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="webfonts">
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<body>
+    
+     <nav class="navbar navbar-expand-lg sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img src="logo-removebg-preview.png" alt="Logo"></a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">الرئيسية</a></li>
+                     <li class="nav-item"><a class="nav-link" href="whous.html">من نحن</a></li>
+                    <li class="nav-item"><a class="nav-link"  href="contracts.html">التعاقدات</a></li>
+                    <li class="nav-item"><a class="nav-link"  href="contactus.html">تواصل معنا</a></li>
+                      <li class="nav-item"><a class="nav-link"  href="reservation.html"> حجز عيادات </a></li>
+                </ul>
+            </div>
+
+            <div class="d-none d-lg-block">
+                <a href="contactus.html" class="btn btn-gold">اتصل الآن</a>
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        body {
+            background-color: #f8fafc; /* خلفية فاتحة جداً ومريحة للعين */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #334155;
+            padding-bottom: 80px;
+        }
+        /* تنسيق أزرار القطاعات - ألوان هادئة ومات */
+        .filter-btn {
+            background-color: #e2e8f0; /* رمادي فاتح هادئ جداً */
+            color: #475569;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .filter-btn:hover {
+            background-color: #cbd5e1;
+            color: #1e293b;
+        }
+        /* الزر النشط حالياً */
+        .filter-btn.active {
+            background-color: #4a6fa5; /* أزرق مات مريح */
+            color: #ffffff;
+        }
+        /* الكارد الشفاف المودرن بدون بوردر */
+        .company-card {
+            background: transparent; /* شفاف تماماً */
+            border: none; /* بدون بوردر */
+            padding: 20px 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        /* تأثير خفيف جداً عند تمرير الماوس */
+        .company-card:hover {
+            transform: translateY(-4px);
+        }
+        /* مكان اللوجو الدائري النظيف */
+        .image-placeholder {
+            width: 290px;
+            height: 180px;
+            margin: 0 auto 15px auto;
+            background-color: #ffffff; /* خلفية اللوجو بيضاء عشان تظهر اللوجوهات بوضوح */
+            border: 1px solid #f1f5f9; /* خط خفيف جداً بدل البوردر السميك */
+            /* border-radius: 30%; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 11px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03); /* ظل ناعم جداً يكاد لا يرى */
+        }
+        .company-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #64748b; /* لون خط هادئ ونظيف */
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+    
+    <div class="d-flex justify-content-center flex-wrap gap-2 mb-5">
+        <button class="filter-btn active" onclick="filterSector('petroleum', this)">قطاع البترول</button>
+        <button class="filter-btn" onclick="filterSector('syndicates', this)">نقابات</button>
+        <button class="filter-btn" onclick="filterSector('parties', this)">أحزاب</button>
+        <button class="filter-btn" onclick="filterSector('universities', this)">جامعات</button>
+        <button class="filter-btn" onclick="filterSector('schools', this)">مدارس</button>
+        <button class="filter-btn" onclick="filterSector('private-companies', this)">شركات خاصة</button>
+        <button class="filter-btn" onclick="filterSector('telecom', this)">اتصالات</button>
+        <button class="filter-btn" onclick="filterSector('insurance', this)">تأمين</button>
+        <button class="filter-btn" onclick="filterSector('clubs', this)">نوادي</button>
+        <button class="filter-btn" onclick="filterSector('government', this)">وزارات وهيئات حكومية</button>
+        <button class="filter-btn" onclick="filterSector('healthcare', this)"> رعاية صحية و طبية</button>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        
+        <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder"> <div class="image-placeholder">
+    <img src="petrojet.png" alt="لوجو الشركة" style="width: 100%; height: 100%; object-fit: cover;">
+</div></div><p class="company-title">شركة بتروجيت</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder"><div class="image-placeholder">
+    <img src="petrogas.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;">
+</div></div><p class="company-title"> شركة بتروجاس </p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder"> <img src="بتروتريد.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة بتروتريد</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder">
+                 <img src="ايثيدكو.png" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة ايثيدكو</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder"> <img src="انابيب البترول.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركةانابيب البترول </p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder">  <img src="مصر البترول.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">شركة مصر البترول</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder"> <img src="بوتاجكسكو.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">شركة بوتاجسكو</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder"> <img src="القاهرة لتكرير البترول.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">شركة القاهرة لتكرير البترول</p></div>
+        </div>
+         <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder"><img src="جابكو.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%; object-fit: cover;"></div><p class="company-title">شركة جابكو</p></div>
+        </div>
+         <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder"><img src="صيانكو.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%; object-fit: cover;"></div><p class="company-title">شركة صيانكو</p></div>
+        </div>
+        <!-- <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder">لوجو الشركة</div><p class="company-title">شركة بترول 10</p></div>
+        </div>  -->
+        <!-- <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><img src="جابكو.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"><div class="image-placeholder"></div><p class="company-title">شركة جابكو</p></div>
+        </div> -->
+        <div class="col-6 col-sm-4 col-md-3 sector-item petroleum">
+            <div class="company-card"><div class="image-placeholder"><img src="التعاون.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة التعاون للبترول </p></div>
+        </div> 
+
+        <div class="col-6 col-sm-4 col-md-3 sector-item syndicates">
+            <div class="company-card"><div class="image-placeholder"><img src="نقابة اطباء.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title"> نقابة الاطباء</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item syndicates">
+            <div class="company-card"><div class="image-placeholder"><img src="الازهر.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">نقابة العاملين بالازهر</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item syndicates">
+            <div class="company-card"><div class="image-placeholder"><img src="اتحاد نقابات عمالية.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">اتحادالنقابات العمالية </p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item syndicates">
+            <div class="company-card"><div class="image-placeholder"><img src="نقابة الصحفيين.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">نقابة الصحفيين</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item syndicates">
+            <div class="company-card"><div class="image-placeholder"><img src="نقابة المحاميين.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">نقابة المحاميين</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item syndicates">
+            <div class="company-card"><div class="image-placeholder"><img src="نقابة التجاريين.png" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">نقابة التجاريين</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item syndicates">
+            <div class="company-card"><div class="image-placeholder"><img src="نقابة المهنسين.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">نقابة المهندسين</p></div>
+        </div>
+         <div class="col-6 col-sm-4 col-md-3 sector-item syndicates">
+            <div class="company-card"><div class="image-placeholder"><img src="نقابة المعلميين.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">نقابة المعلمين </p></div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-3 sector-item parties">
+            <div class="company-card"><div class="image-placeholder"><img src="حزب مصر الحديثة.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">حزب مصرالحديثة</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item parties">
+            <div class="company-card"><div class="image-placeholder"><img src="حزب حماة وطن.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">حزب حماة وطن</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item parties">
+            <div class="company-card"><div class="image-placeholder"> <img src="حزب مستقبل وطن.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">حزب مستقبل وطن</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item parties">
+            <div class="company-card"><div class="image-placeholder"> <img src="حزب الغد.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">حزب مصرالغد</p></div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-3 sector-item universities">
+            <div class="company-card"><div class="image-placeholder"><img src="جامعة المنوفي.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">جامعة المنوفية
+            </p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item universities">
+            <div class="company-card"><div class="image-placeholder"><img src="جامعة السادات.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">جامعة السادات</p></div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-3 sector-item schools">
+            <div class="company-card"><div class="image-placeholder"><img src="حسين غراب.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">مدارس حسين الغراب</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item schools">
+            <div class="company-card"><div class="image-placeholder"><img src="نيو جينيريشن.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">مدرسة نيوجينيرشن</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item schools">
+            <div class="company-card"><div class="image-placeholder"><img src="صلاح خطاب.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">مدرسة صلاح خطاب الرسمية للغات</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item schools">
+            <div class="company-card"><div class="image-placeholder"><img src="مصر الحرة.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">مدرسة مصر الحرة (الصينية)</p></div>
+        </div>
+        <!-- <div class="col-6 col-sm-4 col-md-3 sector-item schools">
+            <div class="company-card"><div class="image-placeholder">شعار المدرسة</div><p class="company-title">مدرسة 5</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item schools">
+            <div class="company-card"><div class="image-placeholder">شعار المدرسة</div><p class="company-title">مدرسة 6</p></div>
+        </div> -->
+
+        <div class="col-6 col-sm-4 col-md-3 sector-item private-companies">
+            <div class="company-card"><div class="image-placeholder"><img src="الاتقان.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة الاتقان الهندسية</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item private-companies">
+            <div class="company-card"><div class="image-placeholder"><img src="الماسية.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة الماسية (DMS)</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item private-companies">
+            <div class="company-card"><div class="image-placeholder"><img src="ايجيكو.png" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة ايجيكو</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item private-companies">
+            <div class="company-card"><div class="image-placeholder"><img src="التوام.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة التوأم</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item private-companies">
+            <div class="company-card"><div class="image-placeholder"><img src="ابن خطاب.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">شركة ابن خطاب للمطاحن</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item private-companies">
+            <div class="company-card"><div class="image-placeholder"><img src="لولوة.png" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">شركة لولوة الخواجة</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item private-companies">
+            <div class="company-card"><div class="image-placeholder"><img src="المشرق.png" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة المشرق</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item private-companies">
+            <div class="company-card"><div class="image-placeholder"><img src="منصور.png" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة منصور جروب</p></div>
+        </div>
+          <div class="col-6 col-sm-4 col-md-3 sector-item private-companies">
+            <div class="company-card"><div class="image-placeholder"><img src="ايديال.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">شركة ايديال استندر</p></div>
+        </div>
+              <div class="col-6 col-sm-4 col-md-3 sector-item private-companies">
+            <div class="company-card"><div class="image-placeholder"><img src="الصفوة.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة الصفوة للاستثمارات العقارية</p></div>
+        </div>
+
+        
+
+
+        <div class="col-6 col-sm-4 col-md-3 sector-item telecom">
+            <div class="company-card"><div class="image-placeholder"> <img src="المصرية للاتصالات.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title"> شركة المصرية للاتصالات</p></div>
+        </div>
+        
+
+        <div class="col-6 col-sm-4 col-md-3 sector-item insurance">
+            <div class="company-card"><div class="image-placeholder"> <img src="تامين.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">شركة مصر لتامينات الحياة</p></div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-3 sector-item clubs">
+            <div class="company-card"><div class="image-placeholder"><img src="نادي الجمهورية.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">نادي الجمهورية</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item clubs">
+            <div class="company-card"><div class="image-placeholder"> <img src="ميت خاقان.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">نادي ميت خاقان الرياضي</p></div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-md-3 sector-item government">
+            <div class="company-card"><div class="image-placeholder"><img src="ضرايب.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">الضرائب علي المبيعات و الجمارك </p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item government">
+            <div class="company-card"><div class="image-placeholder"><img src="ضرايب عامة.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title"> ضرائب عامة</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item government">
+            <div class="company-card"><div class="image-placeholder"><img src="جهاز السادات.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title"> جهاز مدينة السادات</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item government">
+            <div class="company-card"><div class="image-placeholder"><img src="المياة.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title"> شركة المياة و الصرف</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item government">
+            <div class="company-card"><div class="image-placeholder"> <img src="وزارة العدل.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title"> وزارة العدل</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item government">
+            <div class="company-card"><div class="image-placeholder"><img src="القضايا.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">الهيئات القضائية</p></div>
+        </div>
+
+           <div class="col-6 col-sm-4 col-md-3 sector-item government">
+            <div class="company-card"><div class="image-placeholder"><img src="الصحافة.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">الهيئة الوطنية للصحافة</p></div>
+        </div>
+
+           <div class="col-6 col-sm-4 col-md-3 sector-item government">
+            <div class="company-card"><div class="image-placeholder"><img src="جهاز المحاسبات.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">الجهاز المركزي للمحسابات</p></div>
+        </div>
+
+           <div class="col-6 col-sm-4 col-md-3 sector-item government">
+            <div class="company-card"><div class="image-placeholder"><img src="الكهربا.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">وزارة الكهرباء </p></div>
+        </div>
+
+
+        <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"><img src="عناية.png" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة عناية مصر</p></div>
+        </div>
+         <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"><img src="ميدي كونسلت.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة ميدي كونسلت </p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"><img src="وادي النيل.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title"> شركة وادي النيل</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"><img src="يونيكير.png" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title"> شركة يوني كير</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"> <img src="لايف هيلث.png" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title"> شركة لايف هيلث</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"> <img src="ايجيكير.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title">شركة ايجيكير</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"><img src="nmc.png" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title"> برنامج الرعاية الطبية NMC </p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"><img src="اكسون.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">اكسون AXON </p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"> <img src="ميدشور.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"></div><p class="company-title"> ميدشور</p></div>
+        </div>
+        <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"><img src="ادفو.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">  ادفو</p></div>
+        </div>
+         <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"><img src="نكستكير.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">  الاهلي للخدمات الطبية</p></div>
+        </div>
+         <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"><img src="الاهلي .jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">  نكست كير</p></div>
+        </div>
+                 <div class="col-6 col-sm-4 col-md-3 sector-item healthcare">
+            <div class="company-card"><div class="image-placeholder"><img src="ميدي جولد.jfif" alt="لوجو الشركة" style="width: 100%; height: 100%;  object-fit: cover;"> </div><p class="company-title">شركة ميدي جولد</div>
+        </div>
+
+      
+    </div>
+</div>
+
+<script>
+    function filterSector(sector, buttonElement) {
+        // تنشيط الزر الحالي وإلغاء الباقي
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        buttonElement.classList.add('active');
+
+        // إظهار السكشن المختار وإخفاء الباقي تماماً
+        const items = document.querySelectorAll('.sector-item');
+        items.forEach(item => {
+            if (item.classList.contains(sector)) {
+                item.classList.remove('d-none');
+            } else {
+                item.classList.add('d-none');
+            }
+        });
+    }
+
+    // تشغيل الصفحة افتراضياً على قطاع البترول عند التحميل لأول مرة
+    window.onload = function() {
+        const firstBtn = document.querySelector('.filter-btn.active');
+        if(firstBtn) {
+            filterSector('petroleum', firstBtn);
+        }
+    };
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row g-4 text-end">
+            
+            <div class="col-md-4">
+                <h5 class="footer-title">من نحن</h5>
+                <p class="footer-desc">مستشفى الهلال الأحمر الجديدة اركان صرح طبي متكامل يهدف إلى تقديم رعاية صحية عالية الجودة وفق أعلى المعايير الطبية. نضم نخبة من كبار الأطباء والاستشاريين، ونلتزم بتوفير بيئة علاجية آمنة ومتطورة لخدمة وسلامة مرضانا على مدار الساعة.</p>
+            </div>
+
+            <div class="col-md-4">
+                <h5 class="footer-title">تواصل معنا</h5>
+                <div class="contact-info">
+                   <div class="contact-item" style="cursor: pointer;">
+    <div class="icon-circle">
+        <a href="https://maps.app.goo.gl/xWaVRxxELyWymWub6" target="_blank" class="text-decoration-none">
+            <i class="fa-solid fa-location-dot text-danger"></i>
+        </a>
+    </div>
+    <div>
+        <a href="https://maps.app.goo.gl/xWaVRxxELyWymWub6" target="_blank" class="text-decoration-none text-white">
+            <h6>العنوان</h6>
+            <p>أمام المدرسة الاعدادية الثانوية الرياضية - الحي القبلي - شبين الكوم - المنوفية</p>
+        </a>
+    </div>
+</div>
+                    <div class="contact-item">
+                        <div class="icon-circle"><i class="fa-solid fa-envelope text-danger"></i></div>
+                        <div>
+                            <h6>الايميل</h6>
+                            <p>redhelal@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon-circle"><i class="fa-solid fa-phone text-danger"></i></div>
+<div>  
+  <h6>أرقامنا</h6>
+     <p dir="ltr">01020888854
+
+      <br>         01010579040</p>
+                        </div>
+                    </div>
+<div class="contact-item">
+    <div class="icon-circle">
+        <i class="fab fa-facebook-f text-danger"></i>
+    </div>
+    <div>
+        <p><a href="https://www.facebook.com/share/17ytXg7vK6/?mibextid=wwXIfr" class="text-decoration-none text-white" target="_blank">صفحة الفيسبوك</a></p>
+    </div>
+</div>
+
+                </div>
+            </div>
+
+            <div class="col-md-4 text-center">
+                <h5 class="footer-title title-center">مستشفي الهلال الاحمر الجديدة اركان </h5>
+                <div class="footer-logo">
+                    <img src="logo-removebg-preview.png" alt="hospital " class="img-fluid">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
